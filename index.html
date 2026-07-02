@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Préstamos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Nueva Transacción</h2>
+    <input type="text" id="cliente" placeholder="Nombre del Cliente">
+    <input type="number" id="monto" placeholder="Monto (Capital o Pago)">
+    <select id="tipo">
+        <option value="Interes (15%)">Pago de Interés (15%)</option>
+        <option value="Abono a Capital">Abono a Capital</option>
+    </select>
+    <button onclick="generarPDF()">Registrar y Generar PDF</button>
+</div>
+
+<script>
+    function generarPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const cliente = document.getElementById('cliente').value;
+        const monto = document.getElementById('monto').value;
+        const tipo = document.getElementById('tipo').value;
+        const fecha = new Date().toLocaleDateString();
+
+        doc.setFontSize(18);
+        doc.text("RECIBO DE PAGO", 20, 20);
+        doc.setFontSize(12);
+        doc.text("Cliente: " + cliente, 20, 40);
+        doc.text("Monto: $" + monto, 20, 50);
+        doc.text("Concepto: " + tipo, 20, 60);
+        doc.text("Fecha: " + fecha, 20, 70);
+        doc.text("Gracias por su pago puntual.", 20, 90);
+
+        doc.save("Recibo_" + cliente + ".pdf");
+        alert("¡Recibo generado con éxito!");
+    }
+</script>
+</body>
+</html>
